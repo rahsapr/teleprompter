@@ -1,0 +1,129 @@
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 24px;
+  border-right: 1px solid var(--glass-border);
+  transition: transform 0.3s var(--ease-spring), opacity 0.3s ease;
+  background: var(--bg-primary);
+}
+
+.editor-pane.dragging {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.script-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  resize: none;
+  outline: none;
+  padding-bottom: 100px;
+}
+
+.script-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.script-input::-webkit-scrollbar {
+  width: 6px;
+}
+
+.script-input::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 3px;
+}
+
+.title-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  width: 60%;
+  padding: 8px 0;
+  outline: none;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.title-input:focus {
+  border-bottom-color: var(--accent);
+  width: 80%;
+}
+
+.action-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all var(--transition-normal);
+}
+
+.action-btn:hover {
+  background: var(--accent-subtle);
+  color: var(--text-primary);
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.play-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.play-btn:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 6px 20px var(--accent-glow);
+  transform: scale(1.03);
+}
+
+.download-btn {
+  border: 1px solid var(--glass-border);
+}
+
+/* Dictation Button Pulse */
+.dictation-btn.recording {
+  color: white;
+  background: var(--error);
+  animation: pulseGlow 1.5s infinite;
+  border: none;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 69, 58, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 69, 58, 0);
+  }
+}

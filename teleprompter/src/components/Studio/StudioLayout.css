@@ -1,0 +1,41 @@
+.studio-container {
+    display: grid;
+    grid-template-columns: 300px minmax(500px, 45%) 1fr;
+    /* Sidebar | Editor | Stage */
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    transition: grid-template-columns 0.4s ease;
+}
+
+.studio-container.playing {
+    grid-template-columns: 0px 0px 1fr;
+    /* Collapse sidebar & editor */
+}
+
+.studio-container.playing .editor-pane {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-20px);
+}
+
+/* The Stage Area */
+.stage-area {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Control Bar Transition */
+.control-bar {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.studio-container.playing:not(:hover) .control-bar {
+    opacity: 0;
+    transform: translateY(20px);
+    /* Slide down */
+    pointer-events: none;
+}

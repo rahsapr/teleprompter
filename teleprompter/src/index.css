@@ -1,0 +1,302 @@
+:root {
+  /* ========================================
+     APPLE LIQUID GLASS DESIGN SYSTEM
+     Inspired by iOS 26 / macOS Tahoe
+     ======================================== */
+
+  /* --- Core Backgrounds (Dark Mode Default) --- */
+  --bg-primary: #000000;
+  /* True black for OLED */
+  --bg-secondary: #1c1c1e;
+  /* Elevated surface */
+  --bg-tertiary: #2c2c2e;
+  /* Tertiary surface */
+
+  /* --- Liquid Glass Variables --- */
+  --glass-blur: 20px;
+  --glass-bg: rgba(40, 40, 45, 0.6);
+  --glass-bg-elevated: rgba(60, 60, 67, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* --- Text Colors --- */
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --text-tertiary: #48484a;
+
+  /* --- Apple Blue Accent (Non-Purple!) --- */
+  --accent: #0A84FF;
+  /* Apple Blue for Dark Mode */
+  --accent-hover: #409CFF;
+  --accent-glow: rgba(10, 132, 255, 0.35);
+  --accent-subtle: rgba(10, 132, 255, 0.15);
+
+  /* --- System Colors --- */
+  --success: #30D158;
+  /* Apple Green */
+  --error: #FF453A;
+  /* Apple Red */
+  --warning: #FFD60A;
+  /* Apple Yellow */
+
+  /* --- Spacing & Layout --- */
+  --nav-height: 72px;
+  --sidebar-width: 300px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* --- Typography (SF Pro System Stack) --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Menlo', 'Monaco', monospace;
+
+  /* --- Teleprompter State Variables --- */
+  --prompt-size: 64px;
+  --prompt-height: 1.6;
+  --prompt-width: 900px;
+
+  /* --- Apple-Style Easing --- */
+  --ease-spring: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Transitions --- */
+  --transition-fast: 0.15s var(--ease-smooth);
+  --transition-normal: 0.25s var(--ease-smooth);
+  --transition-slow: 0.4s var(--ease-spring);
+}
+
+/* ========================================
+   LIGHT MODE OVERRIDES
+   ======================================== */
+.light-mode {
+  --bg-primary: #f5f5f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e5e5ea;
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #aeaeb2;
+
+  --accent: #007AFF;
+  /* Apple Blue for Light Mode */
+  --accent-hover: #0056b3;
+  --accent-glow: rgba(0, 122, 255, 0.25);
+  --accent-subtle: rgba(0, 122, 255, 0.1);
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  /* Apple standard body size */
+  line-height: 1.47;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ========================================
+   LIQUID GLASS UTILITY
+   ======================================== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.5));
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.5));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpCubic {
+  0% {
+    transform: translateX(-50%) translateY(100px) scale(0.95);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s var(--ease-smooth) forwards;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+button {
+  transition: transform var(--transition-fast),
+    background-color var(--transition-normal),
+    color var(--transition-fast),
+    opacity var(--transition-fast),
+    box-shadow var(--transition-normal);
+  cursor: pointer;
+}
+
+button:hover {
+  transform: scale(1.02);
+}
+
+button:active {
+  transform: scale(0.98) !important;
+}
+
+/* ========================================
+   GLOBAL TOOLTIPS
+   ======================================== */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s var(--ease-smooth);
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-border);
+}
+
+[data-tooltip]:hover::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ========================================
+   DYSLEXIC MODE
+   ======================================== */
+.dyslexic-mode {
+  --font-sans: 'OpenDyslexic', 'Comic Sans MS', sans-serif !important;
+  --prompt-height: 2.0;
+}
